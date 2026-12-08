@@ -61,6 +61,17 @@ In order to ensure that the Laravel community is welcoming to all, please review
 
 If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
 
+## Menjalankan dengan Docker
+
+Pastikan Docker tersedia, `.env` sudah dikonfigurasi, `APP_KEY` sudah dibuat, dan database MySQL dapat diakses dari container. Untuk database yang berjalan di host Windows dengan Docker Desktop, gunakan `host.docker.internal` sebagai `DB_HOST`.
+
+```powershell
+docker build -t kantin-sekolah .
+docker run --rm -p 8000:80 --env-file .env -e DB_HOST=host.docker.internal -v kantin-storage:/var/www/html/storage/app/public kantin-sekolah
+```
+
+Buka `http://localhost:8000`. Siapkan database dan jalankan migration aplikasi setelah migration tersedia. Jangan memasukkan file `.env` atau kredensial ke dalam image.
+
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).

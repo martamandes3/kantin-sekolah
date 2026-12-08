@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    color-scheme: light;
+    --color-primary: #16a34a;
+    --color-primary-hover: #15803d;
+    --color-secondary: #64748b;
+    --color-tertiary: #84cc16;
+    --color-neutral: #f8fafc;
+    --color-surface: #ffffff;
+    --color-text-primary: #0f172a;
+    --color-text-secondary: #475569;
+    --color-border: #e2e8f0;
+    --color-status-available-bg: #dcfce7;
+    --color-status-available-text: #15803d;
+    --color-status-soldout-bg: #f1f5f9;
+    --color-status-soldout-text: #64748b;
+    --color-danger: #dc2626;
+}
+
+@layer base {
+    html {
+        min-width: 360px;
+        background-color: var(--color-neutral);
+    }
+
+    body {
+        min-height: 100vh;
+        background-color: var(--color-neutral);
+        color: var(--color-text-primary);
+        font-family: "Inter", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+        font-size: 0.925rem;
+        line-height: 1.5;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+}

@@ -1,26 +1,33 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\PageController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\MenuController;
+use App\Http\Controllers\PenjualController;
 
 /*
 |--------------------------------------------------------------------------
 | Web Routes
 |--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
 */
 
-use App\Http\Controllers\ProfileController;
+Route::get('/', function () { return redirect('/login'); });
 
-// Rute Home (URI: /)
-Route::get('/', [ProfileController::class, 'home'])->name('home');
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login']);
+Route::get('/register', function() { return view('auth.register'); })->name('register');
+Route::post('/register', [AuthController::class, 'register']);
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// Rute Gallery (URI: /gallery)
-Route::get('/gallery', [ProfileController::class, 'gallery'])->name('gallery');
+// Routes Pelanggan
+Route::middleware(['role:pelanggan'])->group(function () {
+    Route::get('/menu', [MenuController::class, 'index'])->name('pelanggan.menu');
+});
 
-// Rute About (URI: /about)
-Route::get('/about', [ProfileController::class, 'about'])->name('about');
+// Routes Penjual
+Route::middleware(['role:penjual'])->group(function () {
+    Route::get('/penjual/dashboard', [PenjualController::class, 'dashboard'])->name('penjual.dashboard');
+    Route::post('/penjual/status/{id}', [PenjualController::class, 'ubahStatus'])->name('penjual.status');
+    Route::get('/penjual/menu', [PenjualController::class, 'kelolaMenu'])->name('penjual.menu');
+    Route::post('/penjual/menu/{id}/toggle', [PenjualController::class, 'toggleMenu'])->name('penjual.menu.toggle');
+});

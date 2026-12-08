@@ -1,31 +1,26 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Profil Organisasi')</title>
-    {{-- css yang dipanggil pada layout --}}
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <title>Kantin SMA Maniamas</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-
-<body>
-    <header class="header">
-        <h1>Profil Organisasi Kita</h1>
-        <nav>
-            <a href="{{ url('/') }}">Home</a>
-            <a href="{{ url('/gallery') }}">Gallery</a>
-            <a href="{{ url('/about') }}">About</a>
-        </nav>
-    </header>
-    <div class="container">
-        <!-- Area ini akan diisi oleh konten unik setiap halaman -->
+<body class="bg-gray-50 font-sans text-gray-900 min-h-screen">
+    <nav class="bg-white shadow-md p-4 sticky top-0 z-50">
+        <div class="max-w-md mx-auto flex justify-between items-center">
+            <h1 class="font-bold text-lg text-blue-600">Kantin SMA Maniamas</h1>
+            @if(session('user'))
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="text-sm text-red-600">Keluar</button>
+                </form>
+            @endif
+        </div>
+    </nav>
+    
+    <main class="max-w-md mx-auto p-4 pb-20">
         @yield('content')
-    </div>
-    <footer class="footer">
-        <p>&copy; 2024 {{ config('app.name') }}. Hak Cipta Dilindungi.</p>
-        <p>Dibuat dengan Laravel Blade.</p>
-    </footer>
+    </main>
 </body>
-
 </html>
